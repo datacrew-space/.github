@@ -12,7 +12,9 @@ GitHub does not read this folder: an organization owner applies a change, and th
 | `organization.json` | Only owners delete repositories or change their visibility |
 | `fork-pr-approval.json` | Workflows on outside contributors' pull requests wait for approval |
 
-A repository gets one ruleset: the baseline when it reports `ci-ok`, otherwise the minimum.
+The aim is one ruleset per repository: the baseline once its `ci-ok` check is reliable, the minimum until then.
+That is not true everywhere yet, and some repositories also have their own branch protection. GitHub's
+settings are the record of which repository has what.
 
 ## Check
 
@@ -21,7 +23,11 @@ org-settings/check.sh
 ```
 
 It only reads, and needs an organization owner's token with the `admin:org` scope. `DIFFERS` means the
-file and GitHub disagree: fix whichever is wrong. `UNREAD` means nothing was compared.
+file and GitHub disagree, or GitHub has a ruleset or security configuration with no file: fix whichever is
+wrong. `UNREAD` means nothing was compared. It does not check which repositories a ruleset or security
+configuration covers, except that a ruleset covering none is reported.
+
+After changing the script, run `org-settings/test_check.sh`. It uses a fake `gh` and never contacts GitHub.
 
 ## Change
 
