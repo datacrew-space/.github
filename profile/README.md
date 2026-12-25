@@ -12,21 +12,14 @@ The Slack started as the largest independent Domo User Group. When AI opened up 
 
 ## Where to start
 
-New here? Start with the vibe-coder series and work outwards.
+New here? Start with `ci-workflows` and `app-baseline`, and work outwards.
 
 ```mermaid
 flowchart LR
-    start["<b>Start here</b><br/>ci-for-vibe-coders"] --> example["greenhouse<br/>a worked example"]
-    start --> solid["<b>Keep it solid</b><br/>ci-workflows<br/>app-baseline"]
-    solid --> blocks["<b>Building blocks</b><br/>domain-state<br/>crew-logger<br/>crew-auth<br/>crew-redact"]
+    start["<b>Start here</b><br/>ci-workflows<br/>app-baseline"] --> blocks["<b>Building blocks</b><br/>domain-state<br/>crew-logger<br/>crew-auth<br/>crew-redact"]
 ```
 
 ### Start here
-
-- [**ci-for-vibe-coders**](https://github.com/datacrew-space/ci-for-vibe-coders): a syllabus for the vibe-coder series. You install one step at a time into your own repository.
-- [**ci-for-vibe-coders-greenhouse**](https://github.com/datacrew-space/ci-for-vibe-coders-greenhouse): a worked example, a small greenhouse monitoring website with one branch per video.
-
-### Keep it solid
 
 - [**ci-workflows**](https://github.com/datacrew-space/ci-workflows): reusable GitHub Actions workflows, including a Claude code-review loop.
 - [**app-baseline**](https://github.com/datacrew-space/app-baseline): scaffolds, design-system tooling and CI callers for application repos.
